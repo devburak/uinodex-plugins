@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "uinodex",
+  "version": "0.1.0",
+  "description": "Design native mobile app screens and reusable UI Nodes in your UINodex account.",
+  "author": {
+    "name": "IKONX",
+    "email": "iletisim@ikon-x.com.tr",
+    "url": "https://uinodex.com"
+  },
+  "homepage": "https://uinodex.com/docs/mcp",
+  "repository": "https://github.com/devburak/uinodex-plugins",
+  "license": "MIT",
+  "keywords": [
+    "uinodex",
+    "mobile",
+    "ui",
+    "design",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "UINodex",
+        "shortDescription": "Design native mobile app UIs",
+        "longDescription": "UINodex turns descriptions into native mobile app screens. Connect your UINodex account and ask for a screen, a whole app or a reusable component; the agent designs it from UINodex's built-in native components, checks it and saves it to your library. Open it in the UINodex mobile app and it runs as a real native UI, not a web view.\n\nWhat you can do:\n- Create a new app (Nodex) with several screens, navigation, forms, lists, charts and maps.\n- Add or change one screen of an existing app, keeping the rest as it is.\n- Build reusable UI Nodes such as cards, list rows or headers and use them across apps.\n- Style screens with your colors, icons, gradients and component variants.\n- Read older versions and restore one if a change went wrong.\n\nHow it works: the plugin connects the UINodex MCP server (https://mcp.uinodex.com/mcp). You sign in with your UINodex account and choose whether the agent may only read or also save. Every save is a new version; previous versions stay in the history. The agent cannot delete apps or change your account, password or billing. Requests are limited per plan; see uinodex.com/pricing.\n\nRequirements: a UINodex account with a verified email address, and the UINodex app to run what you build.",
+        "developerName": "IKONX",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://uinodex.com",
+        "supportURL": "https://uinodex.com/support",
+        "privacyPolicyURL": "https://uinodex.com/privacy",
+        "termsOfServiceURL": "https://uinodex.com/terms",
+        "defaultPrompt": [
+          "Design a to-do list app with add, check off and delete, and save it as a new Nodex.",
+          "Add a settings screen with a dark mode switch and a language picker to my latest Nodex.",
+          "Make a reusable product card UI Node with image, title, price and a buy button."
+        ],
+        "brandColor": "#6D28D9",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

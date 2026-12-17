@@ -1,0 +1,13 @@
+{
+  "name": "uinodex",
+  "owner": { "name": "IKONX", "email": "iletisim@ikon-x.com.tr", "url": "https://uinodex.com" },
+  "metadata": { "description": "UINodex plugins for Claude Code: design native mobile app screens with AI." },
+  "plugins": [
+    {
+      "name": "uinodex",
+      "source": "./claude/uinodex",
+      "description": "Design native mobile app screens (Nodexes) and reusable UI Nodes in your UINodex account from Claude.",
+      "category": "design"
+    }
+  ]
+}
