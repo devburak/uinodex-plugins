@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "uinodex": {
+      "serverUrl": "https://mcp.uinodex.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${UINODEX_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "UINODEX_API_KEY",
+          "title": "UINodex API Key",
+          "description": "Personal API key from your UINodex account (starts with uinodex_pat_). Include the library:write scope to create or edit Nodexes; omit it for read-only access.",
+          "link": "https://uinodex.com/panel/keys"
+        }
+      ]
+    }
+  }
+}

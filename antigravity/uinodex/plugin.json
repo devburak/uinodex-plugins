@@ -1,0 +1,18 @@
+{
+  "name": "uinodex",
+  "displayName": "UINodex",
+  "version": "0.1.0",
+  "description": "Design native mobile app screens (Nodexes) and reusable UI Nodes in your UINodex account. Connects the UINodex MCP server and adds the screen design workflow.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Design a to-do list app with add, check off and delete, and save it as a new Nodex.",
+    "Add a settings screen with a dark mode switch and a language picker to my latest Nodex.",
+    "Make a reusable product card UI Node with an image, title and action button."
+  ],
+  "author": {
+    "name": "IKONX",
+    "url": "https://uinodex.com"
+  },
+  "homepage": "https://uinodex.com/docs/mcp",
+  "repository": "https://github.com/devburak/uinodex-plugins"
+}
