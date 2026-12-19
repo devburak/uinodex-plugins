@@ -14,12 +14,13 @@ No local code runs. The plugin has no hooks, scripts or commands. Component cata
 
 1. Create a UINodex account at https://uinodex.com/signup and verify your email address, and install the UINodex app to run what you build (Android: https://play.google.com/store/apps/details?id=com.uinodex.app).
 2. Create a personal API key in the UINodex web panel at https://uinodex.com/panel/keys (include the `library:write` scope if you want Antigravity to create or edit Nodexes; omit it for read-only access).
-3. From a terminal, run the following commands to install this package.
+3. Install the plugin from a terminal:
 
    ```sh
-   git clone https://github.com/devburak/uinodex-plugins.git
-   agy plugin install ./uinodex-plugins/antigravity/uinodex
+   agy plugin install https://github.com/devburak/uinodex-plugins/tree/main/antigravity/uinodex
    ```
+
+   *(Or clone the repository and run `agy plugin install ./uinodex-plugins/antigravity/uinodex`.)*
 
 4. Open the **UINodex** plugin page in **Plugins > Installed** to enter your `UINODEX_API_KEY` and enable the plugin.
 5. Ask for a screen, for example: "Design a to-do list app with add, check off and delete, and save it as a new Nodex."

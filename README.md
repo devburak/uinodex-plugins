@@ -18,4 +18,12 @@ Install in Claude Code:
 /plugin install uinodex@uinodex
 ```
 
+Install in Google Antigravity:
+
+```sh
+agy plugin install https://github.com/devburak/uinodex-plugins/tree/main/antigravity/uinodex
+```
+
+Then open **Plugins > Installed > UINodex** and enter your UINodex personal API key.
+
 Setup guide: https://uinodex.com/docs/mcp
