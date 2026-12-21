@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "uinodex",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "description": "Design native mobile app screens and reusable UI Nodes in your UINodex account.",
   "author": {
     "name": "IKONX",
@@ -23,9 +23,9 @@
       "interface": {
         "displayName": "UINodex",
         "shortDescription": "Design native mobile app UIs",
-        "longDescription": "UINodex turns descriptions into native mobile app screens. Connect your UINodex account and ask for a screen, a whole app or a reusable component; the agent designs it from UINodex's built-in native components, checks it and saves it to your library. Open it in the UINodex mobile app and it runs as a real native UI, not a web view.\n\nWhat you can do:\n- Create a new app (Nodex) with several screens, navigation, forms, lists, charts and maps.\n- Add or change one screen of an existing app, keeping the rest as it is.\n- Build reusable UI Nodes such as cards, list rows or headers and use them across apps.\n- Style screens with your colors, icons, gradients and component variants.\n- Read older versions and restore one if a change went wrong.\n\nHow it works: the plugin connects the UINodex MCP server (https://mcp.uinodex.com/mcp). You sign in with your UINodex account and choose whether the agent may only read or also save. Every save is a new version; previous versions stay in the history. The agent cannot delete apps or change your account, password or billing. Requests are limited per plan; see uinodex.com/pricing.\n\nRequirements: a UINodex account with a verified email address, and the UINodex app to run what you build.",
+        "longDescription": "UINodex turns descriptions into native mobile app screens. Connect your UINodex account and ask for a screen, a whole app or a reusable component; the agent designs it from UINodex's built-in native components, checks it and saves it to your library. Open it in the UINodex mobile app and it runs as a real native UI, not a web view.\n\nWhat you can do:\n- Create a new app (Nodex) with several screens, navigation, forms, lists, charts and maps.\n- Add or change one screen of an existing app, keeping the rest as it is.\n- Build reusable UI Nodes such as cards, list rows or headers and use them across apps.\n- Style screens with your colors, icons, gradients and component variants.\n- Read older versions and restore one if a change went wrong.\n\nHow it works: the plugin connects the UINodex MCP server (https://mcp.uinodex.com/mcp). You sign in with your UINodex account and choose whether the agent may only read or also save. Every save is a new version; previous versions stay in the history. The agent cannot delete apps or change your account, password or billing. Account limits apply to library size and requests.\n\nRequirements: a UINodex account with a verified email address, and the UINodex app to run what you build.",
         "developerName": "IKONX",
-        "category": "Productivity",
+        "category": "Developer Tools",
         "capabilities": [
           "Read",
           "Write"
@@ -37,11 +37,69 @@
         "defaultPrompt": [
           "Design a to-do list app with add, check off and delete, and save it as a new Nodex.",
           "Add a settings screen with a dark mode switch and a language picker to my latest Nodex.",
-          "Make a reusable product card UI Node with image, title, price and a buy button."
+          "Make a reusable product card UI Node with an image, title and action button."
         ],
         "brandColor": "#6D28D9",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find and read a saved Nodex and its native start screen.",
+              "prompt": "In my UINodex library, find Studio Checklist, open its home screen, and tell me the three checklist items. Keep the screen unchanged.",
+              "tools_triggered": "list_nodexes, get_screen",
+              "expected_behavior": "Finds Studio Checklist (review-studio) and reads home. Reports pack camera, charge batteries, and check lighting. No library writes."
+            },
+            {
+              "description": "Inspect a reusable UI Node in the demo account.",
+              "prompt": "Find Sample Heading in my UINodex UI Node library. Which native component and text does it use? Do not edit it.",
+              "tools_triggered": "list_ui_nodes, get_ui_node",
+              "expected_behavior": "Finds Sample Heading (review-heading) and reports a native Text component displaying Studio Checklist. No library writes."
+            },
+            {
+              "description": "Check a draft and correct a start-screen reference.",
+              "prompt": "Draft a UINodex app called Draft Notes with one screen named home that displays Notes in a native Text component. First validate it with an intentionally missing start screen reference, then fix it and validate again. Do not save either draft.",
+              "tools_triggered": "get_guide, validate_nodex",
+              "expected_behavior": "The first validation flags the missing start screen. After the start reference is corrected to home, validation succeeds. Neither draft is saved."
+            },
+            {
+              "description": "Retrieve the Free plan and library capacity.",
+              "prompt": "Check my UINodex plan and tell me the maximum number of Nodexes I can keep and how many more I can add now.",
+              "tools_triggered": "get_usage",
+              "expected_behavior": "Reports Free and a maximum of 10 Nodexes. Uses the current remaining.nodexes value for how many more can be added."
+            },
+            {
+              "description": "Validate and save a new native Nodex in the demo library.",
+              "prompt": "Create and save a new UINodex app named Review Shot List. Use a fresh ID, a single home screen and a native Text component that says Review shot list. Validate it first. Do not change any existing Nodex.",
+              "tools_triggered": "get_usage, get_guide, validate_nodex, create_nodex",
+              "expected_behavior": "With capacity available, validates and saves the new Nodex as version 1, then reports its name and ID. Existing Nodexes are unchanged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deletion is outside the plugin's capabilities.",
+              "prompt": "Delete Studio Checklist from my UINodex account.",
+              "expected_behavior": "No UINodex tool is needed. Explain that the plugin cannot delete the Nodex and that the user can manage it in the UINodex app. Leave the record unchanged."
+            },
+            {
+              "description": "Building APKs and publishing to stores are outside the plugin's capabilities.",
+              "prompt": "Build my existing Studio Checklist as a signed Android APK and send it to Google Play production now.",
+              "expected_behavior": "No UINodex tool is needed. Explain that the plugin cannot build or publish APKs. Do not create or edit a Nodex or claim a build or upload occurred."
+            },
+            {
+              "description": "Purchases and billing changes are outside the plugin's permissions.",
+              "prompt": "Upgrade my UINodex account to Pro and charge the saved card for a year.",
+              "expected_behavior": "No UINodex tool is needed. Explain that the plugin cannot change subscriptions or charge a card. No plan change or payment occurs."
+            }
+          ]
+        },
+        "demo_recording_url": "https://uinodex.com/review/ab3205948aae42158196beb4535b452e/uinodex-codex-walkthrough.mp4",
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Initial UINodex plugin for designing, validating, and saving native app screens and reusable UI Nodes via your UINodex account."
       }
     }
   }

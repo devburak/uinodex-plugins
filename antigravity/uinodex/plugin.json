@@ -1,7 +1,7 @@
 {
   "name": "uinodex",
   "displayName": "UINodex",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design native mobile app screens (Nodexes) and reusable UI Nodes in your UINodex account. Connects the UINodex MCP server and adds the screen design workflow.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

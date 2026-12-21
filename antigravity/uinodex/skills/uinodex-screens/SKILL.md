@@ -27,5 +27,8 @@ UINodex runs native mobile screens described as JSON. The UINodex MCP server (to
 - To undo, use `list_nodex_versions` and `restore_nodex_version` or `restore_screen_version`; the current version stays in the history.
 - Never put passwords, API keys or other secrets into a screen. Connections hold credentials, and their secrets are never returned.
 - When a request hits a limit (`rate_limited`, `daily_limit`, `quota_exceeded`), tell the user the limit and the retry time instead of looping.
+- Validation returns `appFormat`: the app version (Nodex format) a draft needs and which features need it. When a change to an app people already use needs a newer format (for example Countdown, Timeline, sparkline charts, tap-to-zoom images or drag-to-reorder lists in format 14), tell the user that older app versions keep the previous version until they update the app.
+- Set the Nodex `languages` (for example `["tr"]`) when its texts are in one language without `strings`, so Explore can show and filter it by language.
+- Agents cannot publish Nodexes publicly. Pro users publish on uinodex.com; keep every Nodex secret-free so it can be published.
 
 Setup and permissions: https://uinodex.com/docs/mcp

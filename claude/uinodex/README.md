@@ -11,7 +11,7 @@ No local code runs. The plugin has no hooks, scripts or commands.
 
 ## Setup
 
-1. Create a UINodex account at https://uinodex.com/signup and verify your email address.
+1. Create a UINodex account at https://uinodex.com/signup and verify your email address, and install the UINodex app to run what you build (Android: https://play.google.com/store/apps/details?id=com.uinodex.app).
 2. Install the plugin: `/plugin marketplace add devburak/uinodex-plugins`, then `/plugin install uinodex@uinodex`. The first time the agent uses a UINodex tool, sign in to UINodex in your browser and choose the permissions: read only, or read and write.
 3. Ask for a screen, for example: "Design a to-do list app with add, check off and delete, and save it as a new Nodex."
 
@@ -25,6 +25,8 @@ Every save creates a new version and keeps the previous one, so changes can be r
 
 ## Links
 
+- UINodex app for Android (runs what you build): https://play.google.com/store/apps/details?id=com.uinodex.app
+- Plugin source: https://github.com/devburak/uinodex-plugins
 - Documentation: https://uinodex.com/docs/mcp
 - Support: https://uinodex.com/support
 - Privacy policy: https://uinodex.com/privacy
